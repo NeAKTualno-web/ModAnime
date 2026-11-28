@@ -29,16 +29,34 @@ jobs:
           set -o pipefail
           gradle build --stacktrace 2>&1 | tee /tmp/build.log
 
+      - name: Inspect Minecraft classes
+        if: always()
+        shell: bash
+        run: |
+          {
+            JAR=""
+            for j in $(find / -name "*.jar" -size +5M 2>/dev/null | grep -iE "loom|minecraft" ); do
+              if unzip -l "$j" 2>/dev/null | grep -q "net/minecraft/client/gui/screens/TitleScreen.class"; then JAR="$j"; break; fi
+            done
+            echo "JAR=$JAR"
+            for c in net.minecraft.client.gui.screens.TitleScreen net.minecraft.client.gui.screens.Screen net.minecraft.client.renderer.PanoramaRenderer net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.components.LogoRenderer; do
+              echo "=== $c"
+              javap -p -cp "$JAR" "$c" 2>&1
+            done
+          } > /tmp/inspect.txt 2>&1 || true
+
       - name: Push log
         if: always()
         shell: bash
         run: |
+          cp /tmp/inspect.txt /tmp/inspect-out.txt || true
           cp /tmp/build.log /tmp/build-log.txt || echo "no log" > /tmp/build-log.txt
           git config user.name "ci" && git config user.email "ci@example.com"
           git checkout --orphan build-logs
           git rm -rf . -q
           cp /tmp/build-log.txt build-log.txt
-          git add build-log.txt
+          cp /tmp/inspect-out.txt inspect.txt || true
+          git add build-log.txt inspect.txt
           git commit -q -m "build log ${{ github.run_number }}"
           git push -f origin build-logs
 
