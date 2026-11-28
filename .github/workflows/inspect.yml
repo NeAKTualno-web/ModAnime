@@ -23,28 +23,25 @@ jobs:
       - name: Dump
         shell: bash
         run: |
-          JAR=""
-          for j in $(find "$HOME" "$GITHUB_WORKSPACE" -name '*.jar' -size +5M 2>/dev/null); do
-            if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/client/gui/screens/TitleScreen.class'; then JAR="$j"; break; fi
-          done
+          set +e
+          JAR=$HOME/.gradle/caches/fabric-loom/26.2/minecraft-client.jar
           echo "JAR=$JAR" > /tmp/api.txt
-          for c in \
-            net.minecraft.client.gui.screens.TitleScreen \
-            net.minecraft.client.gui.screens.Screen \
-            net.minecraft.client.gui.components.PanoramaRenderer \
-            net.minecraft.client.renderer.CubeMap \
-            net.minecraft.client.gui.GuiGraphicsExtractor \
-            net.minecraft.client.sounds.MusicManager \
-            net.minecraft.client.sounds.SoundManager \
-            net.minecraft.client.Minecraft \
-            net.minecraft.client.gui.screens.LoadingOverlay; do
-            echo "=================== $c" >> /tmp/api.txt
-            javap -p -classpath "$JAR" "$c" >> /tmp/api.txt 2>&1
-          done
-          echo "=================== TitleScreen bytecode (render-related)" >> /tmp/api.txt
-          javap -p -c -classpath "$JAR" net.minecraft.client.gui.screens.TitleScreen 2>&1 | grep -E "^  [a-z].*\(|invoke|getstatic" | head -400 >> /tmp/api.txt
-          echo "=================== Screen bytecode (background-related)" >> /tmp/api.txt
-          javap -p -c -classpath "$JAR" net.minecraft.client.gui.screens.Screen 2>&1 | grep -iE "^  [a-z].*\(|Panorama|Background|invoke" | head -300 >> /tmp/api.txt
+          echo "=== classes matching" >> /tmp/api.txt
+          unzip -l "$JAR" | grep -iE "Panorama|CubeMap|MusicManager|/Music\.class|MusicInfo|SoundManager\.class|SoundEngine\.class|MusicTracker" | awk '{print $4}' >> /tmp/api.txt
+          dump() { echo "=================== $1" >> /tmp/api.txt; javap -p -classpath "$JAR" "$1" >> /tmp/api.txt 2>&1; }
+          for c in net.minecraft.client.sounds.MusicManager net.minecraft.sounds.Music net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.screens.LoadingOverlay; do dump $c; done
+          for c in $(unzip -l "$JAR" | grep -iE "PanoramaRenderer|CubeMap\.class" | awk '{print $4}' | sed 's/\.class$//; s#/#.#g'); do dump $c; done
+          echo "=================== Minecraft (music/screen related)" >> /tmp/api.txt
+          javap -p -classpath "$JAR" net.minecraft.client.Minecraft 2>&1 | grep -iE "music|panorama|screen|getSoundManager|options|getSituational" >> /tmp/api.txt
+          echo "=================== Options (volume)" >> /tmp/api.txt
+          javap -p -classpath "$JAR" net.minecraft.client.Options 2>&1 | grep -iE "volume|soundSource|music" >> /tmp/api.txt
+          echo "=================== bytecode: Screen.extractBackground/extractPanorama" >> /tmp/api.txt
+          javap -p -c -classpath "$JAR" net.minecraft.client.gui.screens.Screen 2>&1 | awk '/void extractBackground\(|void extractPanorama\(|Music getBackgroundMusic\(/{p=1} p{print} /^$/{p=0}' >> /tmp/api.txt
+          echo "=================== bytecode: TitleScreen.extractBackground/extractRenderState" >> /tmp/api.txt
+          javap -p -c -classpath "$JAR" net.minecraft.client.gui.screens.TitleScreen 2>&1 | awk '/void extractBackground\(|void extractRenderState\(/{p=1} p{print} /^$/{p=0}' >> /tmp/api.txt
+          echo "=================== bytecode: MusicManager.tick" >> /tmp/api.txt
+          javap -p -c -classpath "$JAR" net.minecraft.client.sounds.MusicManager 2>&1 | awk '/void tick\(/{p=1} p{print} /^$/{p=0}' >> /tmp/api.txt
+          exit 0
       - name: Push dump
         if: always()
         shell: bash
