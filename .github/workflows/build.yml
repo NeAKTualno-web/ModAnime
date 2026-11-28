@@ -24,7 +24,23 @@ jobs:
           gradle-version: 9.5.1
 
       - name: Build
-        run: gradle build --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle build --stacktrace 2>&1 | tee /tmp/build.log
+
+      - name: Push log
+        if: always()
+        shell: bash
+        run: |
+          cp /tmp/build.log /tmp/build-log.txt || echo "no log" > /tmp/build-log.txt
+          git config user.name "ci" && git config user.email "ci@example.com"
+          git checkout --orphan build-logs
+          git rm -rf . -q
+          cp /tmp/build-log.txt build-log.txt
+          git add build-log.txt
+          git commit -q -m "build log ${{ github.run_number }}"
+          git push -f origin build-logs
 
       - uses: actions/upload-artifact@v4
         with:
