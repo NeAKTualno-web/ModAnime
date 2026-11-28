@@ -1,0 +1,587 @@
+JAR=/home/runner/.gradle/caches/fabric-loom/26.2/minecraft-client.jar
+=== classes matching
+net/minecraft/client/renderer/CubeMap.class
+net/minecraft/client/renderer/Panorama.class
+net/minecraft/client/renderer/state/gui/PanoramaRenderState.class
+net/minecraft/client/renderer/texture/CubeMapTexture.class
+net/minecraft/client/sounds/MusicManager$1.class
+net/minecraft/client/sounds/MusicManager$MusicFrequency.class
+net/minecraft/client/sounds/MusicManager.class
+net/minecraft/client/sounds/SoundEngine.class
+net/minecraft/client/sounds/SoundManager.class
+assets/minecraft/shaders/core/panorama.fsh
+assets/minecraft/shaders/core/panorama.vsh
+assets/minecraft/textures/gui/title/background/panorama_0.png
+assets/minecraft/textures/gui/title/background/panorama_1.png
+assets/minecraft/textures/gui/title/background/panorama_2.png
+assets/minecraft/textures/gui/title/background/panorama_3.png
+assets/minecraft/textures/gui/title/background/panorama_4.png
+assets/minecraft/textures/gui/title/background/panorama_5.png
+assets/minecraft/textures/gui/title/background/panorama_overlay.png
+net/minecraft/sounds/Music.class
+=================== net.minecraft.client.sounds.MusicManager
+Compiled from "MusicManager.java"
+public class net.minecraft.client.sounds.MusicManager {
+  private static final int STARTING_DELAY;
+  private final net.minecraft.util.RandomSource random;
+  private final net.minecraft.client.Minecraft minecraft;
+  private net.minecraft.client.resources.sounds.SoundInstance currentMusic;
+  private net.minecraft.client.sounds.MusicManager$MusicFrequency gameMusicFrequency;
+  private float currentGain;
+  private int nextSongDelay;
+  private boolean toastShown;
+  public net.minecraft.client.sounds.MusicManager(net.minecraft.client.Minecraft);
+  public void tick();
+  private static boolean canReplace(net.minecraft.sounds.Music, net.minecraft.client.resources.sounds.SoundInstance);
+  public void startPlaying(net.minecraft.sounds.Music);
+  public void showNowPlayingToastIfNeeded();
+  public void stopPlaying(net.minecraft.sounds.Music);
+  public void stopPlaying();
+  private boolean fadePlaying(float);
+  public boolean isPlayingMusic(net.minecraft.sounds.Music);
+  public java.lang.String getCurrentMusicTranslationKey();
+  public void setMinutesBetweenSongs(net.minecraft.client.sounds.MusicManager$MusicFrequency);
+}
+=================== net.minecraft.sounds.Music
+Compiled from "Music.java"
+public final class net.minecraft.sounds.Music extends java.lang.Record {
+  private final net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> sound;
+  private final int minDelay;
+  private final int maxDelay;
+  private final boolean replaceCurrentMusic;
+  public static final com.mojang.serialization.Codec<net.minecraft.sounds.Music> CODEC;
+  public net.minecraft.sounds.Music(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>, int, int, boolean);
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> sound();
+  public int minDelay();
+  public int maxDelay();
+  public boolean replaceCurrentMusic();
+  private static com.mojang.datafixers.kinds.App lambda$static$0(com.mojang.serialization.codecs.RecordCodecBuilder$Instance);
+  static {};
+}
+=================== net.minecraft.client.gui.GuiGraphicsExtractor
+Compiled from "GuiGraphicsExtractor.java"
+public class net.minecraft.client.gui.GuiGraphicsExtractor {
+  private static final int EXTRA_SPACE_AFTER_FIRST_TOOLTIP_LINE;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final org.joml.Matrix3x2fStack pose;
+  private final net.minecraft.client.gui.GuiGraphicsExtractor$ScissorStack scissorStack;
+  private final net.minecraft.client.resources.model.sprite.SpriteGetter sprites;
+  private final net.minecraft.client.renderer.texture.TextureAtlas guiSprites;
+  private final net.minecraft.client.renderer.state.gui.GuiRenderState guiRenderState;
+  private com.mojang.blaze3d.platform.cursor.CursorType pendingCursor;
+  private final int mouseX;
+  private final int mouseY;
+  private java.lang.Runnable deferredTooltip;
+  private net.minecraft.network.chat.Style hoveredTextStyle;
+  private net.minecraft.network.chat.Style clickableTextStyle;
+  private net.minecraft.client.gui.components.Renderable preeditOverlay;
+  private net.minecraft.client.gui.GuiGraphicsExtractor(net.minecraft.client.Minecraft, org.joml.Matrix3x2fStack, net.minecraft.client.renderer.state.gui.GuiRenderState, int, int);
+  public net.minecraft.client.gui.GuiGraphicsExtractor(net.minecraft.client.Minecraft, net.minecraft.client.renderer.state.gui.GuiRenderState, int, int);
+  public void requestCursor(com.mojang.blaze3d.platform.cursor.CursorType);
+  public void applyCursor(com.mojang.blaze3d.platform.Window);
+  public int guiWidth();
+  public int guiHeight();
+  public org.joml.Matrix3x2fStack pose();
+  public void nextStratum();
+  public void blurBeforeThisStratum();
+  public void enableScissor(int, int, int, int);
+  public void disableScissor();
+  public boolean containsPointInScissor(int, int);
+  public void horizontalLine(int, int, int, int);
+  public void verticalLine(int, int, int, int);
+  public void fill(int, int, int, int, int);
+  public void fill(com.mojang.blaze3d.pipeline.RenderPipeline, int, int, int, int, int);
+  public void fillGradient(int, int, int, int, int, int);
+  public void fill(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.gui.render.TextureSetup, int, int, int, int);
+  public void outline(int, int, int, int, int);
+  private void innerFill(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.gui.render.TextureSetup, int, int, int, int, int, java.lang.Integer);
+  public void textHighlight(int, int, int, int, boolean);
+  public void text(net.minecraft.client.gui.Font, java.lang.String, int, int, int);
+  public void text(net.minecraft.client.gui.Font, java.lang.String, int, int, int, boolean);
+  public void text(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int);
+  public void text(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int, boolean);
+  public void text(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int);
+  public void text(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int, boolean);
+  public void centeredText(net.minecraft.client.gui.Font, java.lang.String, int, int, int);
+  public void centeredText(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int);
+  public void centeredText(net.minecraft.client.gui.Font, net.minecraft.util.FormattedCharSequence, int, int, int);
+  public void textWithWordWrap(net.minecraft.client.gui.Font, net.minecraft.network.chat.FormattedText, int, int, int, int);
+  public void textWithWordWrap(net.minecraft.client.gui.Font, net.minecraft.network.chat.FormattedText, int, int, int, int, boolean);
+  public void textWithBackdrop(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, int, int);
+  public void blit(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int);
+  public void blit(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int);
+  public void blit(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int, int);
+  public void blit(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, float, float, int, int, int, int, int, int, int);
+  public void blit(net.minecraft.resources.Identifier, int, int, int, int, float, float, float, float);
+  public void blit(com.mojang.blaze3d.textures.GpuTextureView, com.mojang.blaze3d.textures.GpuSampler, int, int, int, int, float, float, float, float);
+  public void blitSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, int, int);
+  public void blitSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, int, int, float);
+  public void blitSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, int, int, int);
+  public void blitSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, int, int, int, int, int, int);
+  public void blitSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, int, int, int, int, int, int, int);
+  public void blitSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int);
+  public void blitSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int);
+  private void blitSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int, int, int, int, int);
+  private void blitNineSlicedSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$NineSlice, int, int, int, int, int);
+  private void blitNineSliceInnerSegment(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$NineSlice, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int, int, int, int, int, int, int);
+  private void blitTiledSprite(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.client.renderer.texture.TextureAtlasSprite, int, int, int, int, int, int, int, int, int, int, int);
+  private void innerBlit(com.mojang.blaze3d.pipeline.RenderPipeline, net.minecraft.resources.Identifier, int, int, int, int, float, float, float, float, int);
+  private void innerBlit(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.blaze3d.textures.GpuTextureView, com.mojang.blaze3d.textures.GpuSampler, int, int, int, int, float, float, float, float, int);
+  private void innerTiledBlit(com.mojang.blaze3d.pipeline.RenderPipeline, com.mojang.blaze3d.textures.GpuTextureView, com.mojang.blaze3d.textures.GpuSampler, int, int, int, int, int, int, float, float, float, float, int);
+  private static net.minecraft.client.resources.metadata.gui.GuiSpriteScaling getSpriteScaling(net.minecraft.client.renderer.texture.TextureAtlasSprite);
+  public void item(net.minecraft.world.item.ItemStack, int, int);
+  public void item(net.minecraft.world.item.ItemStack, int, int, int);
+  public void item(net.minecraft.world.entity.LivingEntity, net.minecraft.world.item.ItemStack, int, int, int);
+  private void item(net.minecraft.world.entity.LivingEntity, net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, int, int, int);
+  public void fakeItem(net.minecraft.world.item.ItemStack, int, int);
+  public void fakeItem(net.minecraft.world.item.ItemStack, int, int, int);
+  public void itemDecorations(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int);
+  public void itemDecorations(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int, java.lang.String);
+  private void itemBar(net.minecraft.world.item.ItemStack, int, int);
+  private void itemCount(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int, java.lang.String);
+  private void itemCooldown(net.minecraft.world.item.ItemStack, int, int);
+  public void map(net.minecraft.client.renderer.state.MapRenderState);
+  public void entity(net.minecraft.client.renderer.entity.state.EntityRenderState, float, org.joml.Vector3fc, org.joml.Quaternionfc, org.joml.Quaternionfc, int, int, int, int);
+  public void skin(net.minecraft.client.model.Model$Simple, net.minecraft.resources.Identifier, float, float, float, float, int, int, int, int);
+  public void book(net.minecraft.client.model.object.book.BookModel, net.minecraft.resources.Identifier, float, float, float, int, int, int, int);
+  public void bannerPattern(net.minecraft.client.model.object.banner.BannerFlagModel, net.minecraft.world.item.DyeColor, net.minecraft.world.level.block.entity.BannerPatternLayers, int, int, int, int);
+  public void profilerChart(java.util.List<net.minecraft.util.profiling.ResultField>, int, int, int, int);
+  public void setTooltipForNextFrame(net.minecraft.network.chat.Component, int, int);
+  public void setTooltipForNextFrame(java.util.List<net.minecraft.util.FormattedCharSequence>, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.world.item.ItemStack, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, int, int, net.minecraft.resources.Identifier);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, java.util.Optional<net.minecraft.world.inventory.tooltip.TooltipComponent>, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int, boolean, net.minecraft.resources.Identifier);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, net.minecraft.network.chat.Component, int, int, net.minecraft.resources.Identifier);
+  public void setComponentTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, int, int);
+  public void setComponentTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.network.chat.Component>, int, int, net.minecraft.resources.Identifier);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<? extends net.minecraft.util.FormattedCharSequence>, int, int);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<? extends net.minecraft.util.FormattedCharSequence>, int, int, net.minecraft.resources.Identifier);
+  public void setTooltipForNextFrame(net.minecraft.client.gui.Font, java.util.List<net.minecraft.util.FormattedCharSequence>, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, int, int, boolean);
+  private void setTooltipForNextFrameInternal(net.minecraft.client.gui.Font, java.util.List<net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent>, int, int, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, net.minecraft.resources.Identifier, boolean);
+  public void tooltip(net.minecraft.client.gui.Font, java.util.List<net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent>, int, int, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, net.minecraft.resources.Identifier);
+  public void setPreeditOverlay(net.minecraft.client.gui.components.Renderable);
+  public void extractDeferredElements(int, int, float);
+  private void componentHoverEffect(net.minecraft.client.gui.Font, net.minecraft.network.chat.Style, int, int);
+  public net.minecraft.client.renderer.texture.TextureAtlasSprite getSprite(net.minecraft.client.resources.model.sprite.SpriteId);
+  public net.minecraft.client.gui.ActiveTextCollector textRendererForWidget(net.minecraft.client.gui.components.AbstractWidget, net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects);
+  public net.minecraft.client.gui.ActiveTextCollector textRenderer();
+  public net.minecraft.client.gui.ActiveTextCollector textRenderer(net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects);
+  public net.minecraft.client.gui.ActiveTextCollector textRenderer(net.minecraft.client.gui.GuiGraphicsExtractor$HoveredTextEffects, java.util.function.Consumer<net.minecraft.network.chat.Style>);
+  private net.minecraft.client.gui.ActiveTextCollector$Parameters createDefaultTextParameters(float);
+  private void lambda$setTooltipForNextFrameInternal$0(net.minecraft.client.gui.Font, java.util.List, int, int, net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner, net.minecraft.resources.Identifier);
+  private static void lambda$setTooltipForNextFrame$1(java.util.List, net.minecraft.world.inventory.tooltip.TooltipComponent);
+  private static void lambda$setTooltipForNextFrame$0(java.util.List, net.minecraft.world.inventory.tooltip.TooltipComponent);
+  private static java.lang.String lambda$item$2(net.minecraft.world.item.ItemStack) throws java.lang.Exception;
+  private static java.lang.String lambda$item$1(net.minecraft.world.item.ItemStack) throws java.lang.Exception;
+  private static java.lang.String lambda$item$0(net.minecraft.world.item.ItemStack) throws java.lang.Exception;
+}
+=================== net.minecraft.client.gui.screens.LoadingOverlay
+Compiled from "LoadingOverlay.java"
+public class net.minecraft.client.gui.screens.LoadingOverlay extends net.minecraft.client.gui.screens.Overlay {
+  public static final net.minecraft.resources.Identifier MOJANG_STUDIOS_LOGO_LOCATION;
+  private static final int LOGO_BACKGROUND_COLOR;
+  private static final int LOGO_BACKGROUND_COLOR_DARK;
+  private static final java.util.function.IntSupplier BRAND_BACKGROUND;
+  private static final int LOGO_SCALE;
+  private static final float LOGO_QUARTER_FLOAT;
+  private static final int LOGO_QUARTER;
+  private static final int LOGO_HALF;
+  private static final float LOGO_OVERLAP;
+  private static final float SMOOTHING;
+  public static final long FADE_OUT_TIME;
+  public static final long FADE_IN_TIME;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.server.packs.resources.ReloadInstance reload;
+  private final java.util.function.Consumer<java.util.Optional<java.lang.Throwable>> onFinish;
+  private final boolean fadeIn;
+  private float currentProgress;
+  private long fadeOutStart;
+  private long fadeInStart;
+  public net.minecraft.client.gui.screens.LoadingOverlay(net.minecraft.client.Minecraft, net.minecraft.server.packs.resources.ReloadInstance, java.util.function.Consumer<java.util.Optional<java.lang.Throwable>>, boolean);
+  public static void registerTextures(net.minecraft.client.renderer.texture.TextureManager);
+  private static int replaceAlpha(int, int);
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+  public void tick();
+  private boolean isReadyToFadeOut();
+  private void extractProgressBar(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, int, int, float);
+  private static int lambda$static$0();
+  static {};
+}
+=================== net.minecraft.client.renderer.CubeMap
+Compiled from "CubeMap.java"
+public class net.minecraft.client.renderer.CubeMap implements java.lang.AutoCloseable {
+  private static final int SIDES;
+  private static final float PROJECTION_Z_NEAR;
+  private static final float PROJECTION_Z_FAR;
+  private static final float PROJECTION_FOV;
+  private final com.mojang.blaze3d.buffers.GpuBuffer vertexBuffer;
+  private final net.minecraft.client.renderer.Projection projection;
+  private final net.minecraft.client.renderer.ProjectionMatrixBuffer projectionMatrixUbo;
+  private final net.minecraft.resources.Identifier location;
+  public net.minecraft.client.renderer.CubeMap(net.minecraft.resources.Identifier);
+  public void render(float, float);
+  private static com.mojang.blaze3d.buffers.GpuBuffer initializeVertices();
+  public void registerTextures(net.minecraft.client.renderer.texture.TextureManager);
+  public void close();
+  private static java.lang.String lambda$initializeVertices$0();
+  private static java.lang.String lambda$render$0();
+}
+=================== Minecraft (music/screen related)
+  public final net.minecraft.client.Options options;
+  public final net.minecraft.client.gui.components.debug.DebugScreenEntryList debugEntries;
+  private final net.minecraft.client.sounds.MusicManager musicManager;
+  private final net.minecraft.client.gui.screens.social.PlayerSocialManager playerSocialManager;
+  private final net.minecraft.client.gui.screens.social.RemoteFriendListUpdateHandler remoteFriendListUpdateHandler;
+  void updateFontOptions();
+  private void onFullscreenError(int, long);
+  public net.minecraft.client.sounds.MusicManager getMusicManager();
+  public net.minecraft.client.gui.screens.worldselection.WorldOpenFlows createWorldOpenFlows();
+  public void disconnectWithSavingScreen();
+  public void disconnectWithProgressScreen();
+  public void disconnectWithProgressScreen(boolean);
+  public void disconnect(net.minecraft.client.gui.screens.Screen, boolean);
+  public void disconnect(net.minecraft.client.gui.screens.Screen, boolean, boolean);
+  public void clearClientLevel(net.minecraft.client.gui.screens.Screen);
+  public void setScreenAndShow(net.minecraft.client.gui.screens.Screen);
+  private void toggleFullscreen();
+  private boolean toggleFriendsScreen();
+  public static void fillReport(net.minecraft.client.Minecraft, net.minecraft.client.resources.language.LanguageManager, java.lang.String, net.minecraft.client.Options, net.minecraft.CrashReport);
+  private static net.minecraft.SystemReport fillSystemReport(net.minecraft.SystemReport, net.minecraft.client.Minecraft, net.minecraft.client.resources.language.LanguageManager, java.lang.String, net.minecraft.client.Options);
+  public net.minecraft.client.sounds.SoundManager getSoundManager();
+  public net.minecraft.sounds.Music getSituationalMusic();
+  public float getMusicVolume();
+  public net.minecraft.network.chat.Component grabPanoramixScreenshot(java.io.File);
+  public net.minecraft.client.gui.screens.social.PlayerSocialManager getPlayerSocialManager();
+  public net.minecraft.client.gui.components.DebugScreenOverlay getDebugOverlay();
+  public boolean canInterruptScreen();
+  private static net.minecraft.network.chat.Style lambda$grabPanoramixScreenshot$1(java.io.File, net.minecraft.network.chat.Style);
+  private static void lambda$grabPanoramixScreenshot$0(net.minecraft.network.chat.Component);
+  private void lambda$toggleFriendsScreen$0(net.minecraft.client.gui.screens.Screen);
+=================== Options (volume)
+  private final java.util.Map<net.minecraft.sounds.SoundSource, net.minecraft.client.OptionInstance<java.lang.Double>> soundSourceVolumes;
+  private static final net.minecraft.network.chat.Component MUSIC_FREQUENCY_TOOLTIP;
+  private final net.minecraft.client.OptionInstance<net.minecraft.client.sounds.MusicManager$MusicFrequency> musicFrequency;
+  private final net.minecraft.client.OptionInstance<net.minecraft.client.MusicToastDisplayState> musicToast;
+  public final float getFinalSoundSourceVolume(net.minecraft.sounds.SoundSource);
+  public final float getSoundSourceVolume(net.minecraft.sounds.SoundSource);
+  public final net.minecraft.client.OptionInstance<java.lang.Double> getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource);
+  private net.minecraft.client.OptionInstance<java.lang.Double> createSoundSliderOptionInstance(java.lang.String, net.minecraft.sounds.SoundSource);
+  public net.minecraft.client.OptionInstance<net.minecraft.client.sounds.MusicManager$MusicFrequency> musicFrequency();
+  public net.minecraft.client.OptionInstance<net.minecraft.client.MusicToastDisplayState> musicToast();
+  private void lambda$new$104(net.minecraft.client.MusicToastDisplayState);
+  private static net.minecraft.network.chat.Component lambda$new$103(net.minecraft.network.chat.Component, net.minecraft.client.MusicToastDisplayState);
+  private static net.minecraft.client.gui.components.Tooltip lambda$new$102(net.minecraft.client.MusicToastDisplayState);
+  private static void lambda$new$101(net.minecraft.client.sounds.MusicManager$MusicFrequency);
+  private static net.minecraft.network.chat.Component lambda$new$100(net.minecraft.network.chat.Component, net.minecraft.client.sounds.MusicManager$MusicFrequency);
+  private void lambda$createSoundSliderOptionInstance$0(net.minecraft.sounds.SoundSource, java.lang.Double);
+  private net.minecraft.client.OptionInstance lambda$new$73(net.minecraft.sounds.SoundSource);
+=================== bytecode: Screen.extractBackground/extractPanorama
+  public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+    Code:
+         0: aload_0
+         1: invokevirtual #509                // Method isInGameUi:()Z
+         4: ifeq          15
+         7: aload_0
+         8: aload_1
+         9: invokevirtual #512                // Method extractTransparentBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
+        12: goto          42
+        15: aload_0
+        16: getfield      #60                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        19: getfield      #240                // Field net/minecraft/client/Minecraft.level:Lnet/minecraft/client/multiplayer/ClientLevel;
+        22: ifnonnull     32
+        25: aload_0
+        26: aload_1
+        27: fload         4
+        29: invokevirtual #516                // Method extractPanorama:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V
+        32: aload_0
+        33: aload_1
+        34: invokevirtual #520                // Method extractBlurredBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
+        37: aload_0
+        38: aload_1
+        39: invokevirtual #523                // Method extractMenuBackground:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V
+        42: aload_0
+        43: getfield      #60                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        46: getfield      #210                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+        49: getfield      #526                // Field net/minecraft/client/gui/Gui.hud:Lnet/minecraft/client/gui/Hud;
+        52: invokevirtual #530                // Method net/minecraft/client/gui/Hud.extractDeferredSubtitles:()V
+        55: return
+
+  protected void extractPanorama(net.minecraft.client.gui.GuiGraphicsExtractor, float);
+    Code:
+         0: aload_0
+         1: getfield      #60                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: getfield      #541                // Field net/minecraft/client/Minecraft.gameRenderer:Lnet/minecraft/client/renderer/GameRenderer;
+         7: invokevirtual #545                // Method net/minecraft/client/renderer/GameRenderer.panorama:()Lnet/minecraft/client/renderer/Panorama;
+        10: aload_1
+        11: aload_0
+        12: getfield      #465                // Field width:I
+        15: aload_0
+        16: getfield      #469                // Field height:I
+        19: invokevirtual #551                // Method net/minecraft/client/renderer/Panorama.extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V
+        22: return
+
+  public net.minecraft.sounds.Music getBackgroundMusic();
+    Code:
+         0: aconst_null
+         1: areturn
+
+=================== bytecode: TitleScreen.extractBackground/extractRenderState
+  public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+    Code:
+         0: aload_0
+         1: getfield      #354                // Field fadeInStart:J
+         4: lconst_0
+         5: lcmp
+         6: ifne          23
+         9: aload_0
+        10: getfield      #19                 // Field fading:Z
+        13: ifeq          23
+        16: aload_0
+        17: invokestatic  #358                // Method net/minecraft/util/Util.getMillis:()J
+        20: putfield      #354                // Field fadeInStart:J
+        23: fconst_1
+        24: fstore        5
+        26: aload_0
+        27: getfield      #19                 // Field fading:Z
+        30: ifeq          91
+        33: invokestatic  #358                // Method net/minecraft/util/Util.getMillis:()J
+        36: aload_0
+        37: getfield      #354                // Field fadeInStart:J
+        40: lsub
+        41: l2f
+        42: ldc_w         #364                // float 2000.0f
+        45: fdiv
+        46: fstore        6
+        48: fload         6
+        50: fconst_1
+        51: fcmpl
+        52: ifle          63
+        55: aload_0
+        56: iconst_0
+        57: putfield      #19                 // Field fading:Z
+        60: goto          85
+        63: fload         6
+        65: fconst_0
+        66: fconst_1
+        67: invokestatic  #365                // Method net/minecraft/util/Mth.clamp:(FFF)F
+        70: fstore        6
+        72: fload         6
+        74: ldc_w         #371                // float 0.5f
+        77: fconst_1
+        78: fconst_0
+        79: fconst_1
+        80: invokestatic  #372                // Method net/minecraft/util/Mth.clampedMap:(FFFFF)F
+        83: fstore        5
+        85: aload_0
+        86: fload         5
+        88: invokevirtual #376                // Method fadeWidgets:(F)V
+        91: aload_0
+        92: aload_1
+        93: fload         4
+        95: invokevirtual #380                // Method extractPanorama:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V
+        98: aload_0
+        99: aload_1
+       100: iload_2
+       101: iload_3
+       102: fload         4
+       104: invokespecial #384                // Method net/minecraft/client/gui/screens/Screen.extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
+       107: aload_0
+       108: getfield      #35                 // Field logoRenderer:Lnet/minecraft/client/gui/components/LogoRenderer;
+       111: aload_1
+       112: aload_0
+       113: getfield      #141                // Field width:I
+       116: aload_0
+       117: getfield      #35                 // Field logoRenderer:Lnet/minecraft/client/gui/components/LogoRenderer;
+       120: invokevirtual #388                // Method net/minecraft/client/gui/components/LogoRenderer.keepLogoThroughFade:()Z
+       123: ifeq          130
+       126: fconst_1
+       127: goto          132
+       130: fload         5
+       132: invokevirtual #391                // Method net/minecraft/client/gui/components/LogoRenderer.extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IF)V
+       135: aload_0
+       136: getfield      #108                // Field splash:Lnet/minecraft/client/gui/components/SplashRenderer;
+       139: ifnull        182
+       142: aload_0
+       143: getfield      #39                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       146: getfield      #394                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+       149: invokevirtual #398                // Method net/minecraft/client/Options.hideSplashTexts:()Lnet/minecraft/client/OptionInstance;
+       152: invokevirtual #404                // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+       155: checkcast     #409                // class java/lang/Boolean
+       158: invokevirtual #411                // Method java/lang/Boolean.booleanValue:()Z
+       161: ifne          182
+       164: aload_0
+       165: getfield      #108                // Field splash:Lnet/minecraft/client/gui/components/SplashRenderer;
+       168: aload_1
+       169: aload_0
+       170: getfield      #141                // Field width:I
+       173: aload_0
+       174: getfield      #128                // Field font:Lnet/minecraft/client/gui/Font;
+       177: fload         5
+       179: invokevirtual #414                // Method net/minecraft/client/gui/components/SplashRenderer.extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;F)V
+       182: invokestatic  #419                // Method net/minecraft/SharedConstants.getCurrentVersion:()Lnet/minecraft/WorldVersion;
+       185: invokeinterface #423,  1          // InterfaceMethod net/minecraft/WorldVersion.name:()Ljava/lang/String;
+       190: invokedynamic #429,  0            // InvokeDynamic #13:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       195: astore        6
+       197: aload_0
+       198: getfield      #39                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       201: invokevirtual #147                // Method net/minecraft/client/Minecraft.isDemo:()Z
+       204: ifeq          216
+       207: aload         6
+       209: invokedynamic #433,  0            // InvokeDynamic #14:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       214: astore        6
+       216: invokestatic  #434                // Method net/minecraft/client/Minecraft.checkModStatus:()Lnet/minecraft/util/ModCheck;
+       219: invokevirtual #438                // Method net/minecraft/util/ModCheck.shouldReportAsModified:()Z
+       222: ifeq          244
+       225: aload         6
+       227: ldc_w         #443                // String menu.modded
+       230: iconst_0
+       231: anewarray     #445                // class java/lang/Object
+       234: invokestatic  #447                // Method net/minecraft/client/resources/language/I18n.get:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+       237: invokedynamic #452,  0            // InvokeDynamic #15:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+       242: astore        6
+       244: aload_1
+       245: aload_0
+       246: getfield      #128                // Field font:Lnet/minecraft/client/gui/Font;
+       249: aload         6
+       251: iconst_2
+       252: aload_0
+       253: getfield      #144                // Field height:I
+       256: bipush        10
+       258: isub
+       259: fload         5
+       261: invokestatic  #455                // Method net/minecraft/util/ARGB.white:(F)I
+       264: invokevirtual #461                // Method net/minecraft/client/gui/GuiGraphicsExtractor.text:(Lnet/minecraft/client/gui/Font;Ljava/lang/String;III)V
+       267: aload_0
+       268: invokevirtual #65                 // Method realmsNotificationsEnabled:()Z
+       271: ifeq          293
+       274: fload         5
+       276: fconst_1
+       277: fcmpl
+       278: iflt          293
+       281: aload_0
+       282: getfield      #61                 // Field realmsNotificationsScreen:Lcom/mojang/realmsclient/gui/screens/RealmsNotificationsScreen;
+       285: aload_1
+       286: iload_2
+       287: iload_3
+       288: fload         4
+       290: invokevirtual #467                // Method com/mojang/realmsclient/gui/screens/RealmsNotificationsScreen.extractRenderState:(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V
+       293: return
+
+  public void extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor, int, int, float);
+    Code:
+         0: return
+
+=================== bytecode: MusicManager.tick
+  public void tick();
+    Code:
+         0: aload_0
+         1: getfield      #33                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+         4: invokevirtual #61                 // Method net/minecraft/client/Minecraft.getMusicVolume:()F
+         7: fstore_1
+         8: aload_0
+         9: getfield      #65                 // Field currentMusic:Lnet/minecraft/client/resources/sounds/SoundInstance;
+        12: ifnull        35
+        15: aload_0
+        16: getfield      #21                 // Field currentGain:F
+        19: fload_1
+        20: fcmpl
+        21: ifeq          35
+        24: aload_0
+        25: fload_1
+        26: invokevirtual #69                 // Method fadePlaying:(F)Z
+        29: istore_2
+        30: iload_2
+        31: ifne          35
+        34: return
+        35: aload_0
+        36: getfield      #33                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        39: invokevirtual #73                 // Method net/minecraft/client/Minecraft.getSituationalMusic:()Lnet/minecraft/sounds/Music;
+        42: astore_2
+        43: aload_2
+        44: ifnonnull     61
+        47: aload_0
+        48: aload_0
+        49: getfield      #25                 // Field nextSongDelay:I
+        52: bipush        100
+        54: invokestatic  #77                 // Method java/lang/Math.max:(II)I
+        57: putfield      #25                 // Field nextSongDelay:I
+        60: return
+        61: aload_0
+        62: getfield      #65                 // Field currentMusic:Lnet/minecraft/client/resources/sounds/SoundInstance;
+        65: ifnull        156
+        68: aload_2
+        69: aload_0
+        70: getfield      #65                 // Field currentMusic:Lnet/minecraft/client/resources/sounds/SoundInstance;
+        73: invokestatic  #83                 // Method canReplace:(Lnet/minecraft/sounds/Music;Lnet/minecraft/client/resources/sounds/SoundInstance;)Z
+        76: ifeq          111
+        79: aload_0
+        80: getfield      #33                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+        83: invokevirtual #87                 // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+        86: aload_0
+        87: getfield      #65                 // Field currentMusic:Lnet/minecraft/client/resources/sounds/SoundInstance;
+        90: invokevirtual #91                 // Method net/minecraft/client/sounds/SoundManager.stop:(Lnet/minecraft/client/resources/sounds/SoundInstance;)V
+        93: aload_0
+        94: aload_0
+        95: getfield      #15                 // Field random:Lnet/minecraft/util/RandomSource;
+        98: iconst_0
+        99: aload_2
+       100: invokevirtual #97                 // Method net/minecraft/sounds/Music.minDelay:()I
+       103: iconst_2
+       104: idiv
+       105: invokestatic  #103                // Method net/minecraft/util/Mth.nextInt:(Lnet/minecraft/util/RandomSource;II)I
+       108: putfield      #25                 // Field nextSongDelay:I
+       111: aload_0
+       112: getfield      #33                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       115: invokevirtual #87                 // Method net/minecraft/client/Minecraft.getSoundManager:()Lnet/minecraft/client/sounds/SoundManager;
+       118: aload_0
+       119: getfield      #65                 // Field currentMusic:Lnet/minecraft/client/resources/sounds/SoundInstance;
+       122: invokevirtual #109                // Method net/minecraft/client/sounds/SoundManager.isActive:(Lnet/minecraft/client/resources/sounds/SoundInstance;)Z
+       125: ifne          156
+       128: aload_0
+       129: aconst_null
+       130: putfield      #65                 // Field currentMusic:Lnet/minecraft/client/resources/sounds/SoundInstance;
+       133: aload_0
+       134: aload_0
+       135: getfield      #25                 // Field nextSongDelay:I
+       138: aload_0
+       139: getfield      #57                 // Field gameMusicFrequency:Lnet/minecraft/client/sounds/MusicManager$MusicFrequency;
+       142: aload_2
+       143: aload_0
+       144: getfield      #15                 // Field random:Lnet/minecraft/util/RandomSource;
+       147: invokevirtual #113                // Method net/minecraft/client/sounds/MusicManager$MusicFrequency.getNextSongDelay:(Lnet/minecraft/sounds/Music;Lnet/minecraft/util/RandomSource;)I
+       150: invokestatic  #117                // Method java/lang/Math.min:(II)I
+       153: putfield      #25                 // Field nextSongDelay:I
+       156: aload_0
+       157: aload_0
+       158: getfield      #25                 // Field nextSongDelay:I
+       161: aload_2
+       162: invokevirtual #120                // Method net/minecraft/sounds/Music.maxDelay:()I
+       165: invokestatic  #117                // Method java/lang/Math.min:(II)I
+       168: putfield      #25                 // Field nextSongDelay:I
+       171: aload_0
+       172: getfield      #65                 // Field currentMusic:Lnet/minecraft/client/resources/sounds/SoundInstance;
+       175: ifnonnull     213
+       178: aload_0
+       179: getfield      #33                 // Field minecraft:Lnet/minecraft/client/Minecraft;
+       182: getfield      #123                // Field net/minecraft/client/Minecraft.gui:Lnet/minecraft/client/gui/Gui;
+       185: invokevirtual #127                // Method net/minecraft/client/gui/Gui.screen:()Lnet/minecraft/client/gui/screens/Screen;
+       188: instanceof    #133                // class net/minecraft/client/gui/screens/LevelLoadingScreen
+       191: ifne          213
+       194: aload_0
+       195: dup
+       196: getfield      #25                 // Field nextSongDelay:I
+       199: iconst_1
+       200: isub
+       201: dup_x1
+       202: putfield      #25                 // Field nextSongDelay:I
+       205: ifgt          213
+       208: aload_0
+       209: aload_2
+       210: invokevirtual #135                // Method startPlaying:(Lnet/minecraft/sounds/Music;)V
+       213: return
+
