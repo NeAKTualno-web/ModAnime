@@ -18,6 +18,6 @@ public class LoadingOverlayMixin {
     @Inject(method = "extractRenderState", at = @At("TAIL"))
     private void splashvideo$drawVideo(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
                                        float partialTick, CallbackInfo ci) {
-        SplashVideo.render(graphics, this);
+        SplashVideo.render(graphics, (LoadingOverlay) (Object) this);
     }
 }
